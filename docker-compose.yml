@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
 
   app:
@@ -8,8 +6,11 @@ services:
       dockerfile: docker/php/Dockerfile
     container_name: laravel_app
     working_dir: /var/www
+    expose:
+      - "9000"
     volumes:
       - ./backend:/var/www
+    command: sh -c "composer install && php-fpm"
     depends_on:
       - db
 

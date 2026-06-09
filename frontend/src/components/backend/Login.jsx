@@ -4,6 +4,7 @@ import Footer from '../common/Footer'
 import { useForm } from "react-hook-form"
 import { toast } from 'react-toastify'
 import { useNavigate } from 'react-router-dom'
+import { API_ENDPOINTS } from '../../config/api'
 
 const Login = () => {
 
@@ -28,7 +29,7 @@ const Login = () => {
         try {
 
             const response = await fetch(
-                "http://127.0.0.1:8000/api/authenticate",
+                API_ENDPOINTS.AUTHENTICATE,
                 {
                     method: "POST",
                     headers: {

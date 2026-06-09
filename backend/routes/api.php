@@ -29,8 +29,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
         Route::get('/dashboard', [DashboardController::class, 'index']);
 
-        Route::apiResource('services', ServiceController::class)->only(['index', 'store']);
+        Route::apiResource('services', ServiceController::class);
         Route::post('/temp-images', [TempImageController::class, 'store']);
+
 
     });
 

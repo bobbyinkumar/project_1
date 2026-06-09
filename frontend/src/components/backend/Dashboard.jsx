@@ -4,6 +4,7 @@ import Footer from '../common/Footer'
 import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import Sidebar from '../common/Sidebar'
+import { API_ENDPOINTS } from '../../config/api'
 
 const Dashboard = () => {
     const navigate = useNavigate();
@@ -19,7 +20,7 @@ const Dashboard = () => {
             }
 
             try {
-                const response = await fetch("http://127.0.0.1:8000/api/admin/dashboard", {
+                const response = await fetch(API_ENDPOINTS.DASHBOARD, {
                     method: "GET",
                     headers: {
                         "Content-Type": "application/json",
@@ -57,7 +58,7 @@ const Dashboard = () => {
         const token = localStorage.getItem('adminToken');
         try {
             if (token) {
-                await fetch("http://127.0.0.1:8000/api/logout", {
+                await fetch(API_ENDPOINTS.LOGOUT, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
